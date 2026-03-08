@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanu Groceries Market | Home</title>
+    <style>
+        /* Global Styles */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f1f3f6; margin: 0; transition: 0.5s; }
+        .header { background-color: #2874f0; padding: 15px 50px; color: white; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+        .logo { font-weight: bold; font-size: 24px; letter-spacing: 1px; }
+        
+        /* Page Sections */
+        .page { display: none; padding: 30px; animation: fadeIn 0.8s; }
+        .active { display: block; }
+
+        /* Market Grid */
+        .container { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; max-width: 1200px; margin: auto; }
+        .product-card { background: white; padding: 20px; text-align: center; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .product-card h1 { font-size: 50px; margin: 10px 0; }
+        .price { color: #388e3c; font-weight: bold; font-size: 20px; }
+        
+        /* Buttons */
+        .btn-more { background: #fb641b; color: white; padding: 15px 40px; border: none; font-size: 18px; border-radius: 2px; cursor: pointer; display: block; margin: 40px auto; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .back-btn { background: none; border: 1px solid #2874f0; color: #2874f0; padding: 8px 15px; cursor: pointer; border-radius: 4px; font-weight: bold; }
+
+        /* Poetry Section */
+        .poetry-box { background: white; padding: 50px; border-radius: 20px; border: 3px double #ff4d4d; max-width: 600px; margin: 50px auto; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .poetry-text { font-family: 'Georgia', serif; font-style: italic; font-size: 22px; color: #444; line-height: 1.8; }
+        .heart { color: #ff4d4d; font-size: 50px; animation: beat 1s infinite; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">Sanu Groceries Market</div>
+        <div id="nav-info" style="font-size: 14px; opacity: 0.8;">Bengaluru DevOps Special Edition</div>
+    </div>
+
+    <div id="home-page" class="page active">
+        <div class="container">
+            <div class="product-card"><h1>🍎</h1><h3>Sanu Fresh Apples</h3><p class="price">₹120/kg</p></div>
+            <div class="product-card"><h1>🥛</h1><h3>Sanu Farm Milk</h3><p class="price">₹60/ltr</p></div>
+            <div class="product-card"><h1>🍞</h1><h3>Sanu Brown Bread</h3><p class="price">₹45</p></div>
+            <div class="product-card"><h1>🥚</h1><h3>Sanu Fresh Eggs</h3><p class="price">₹80/doz</p></div>
+        </div>
+        <button class="btn-more" onclick="showPage('poetry-page')">VIEW MORE GROCERIES & SPECIAL MESSAGE</button>
+    </div>
+
+    <div id="poetry-page" class="page">
+        <button class="back-btn" onclick="showPage('home-page')">← Back to Shop</button>
+        
+        <div class="container" style="margin-top: 20px;">
+            <div class="product-card"><h1>🍓</h1><h3>Sanu Strawberries</h3><p class="price">₹200</p></div>
+            <div class="product-card"><h1>🥑</h1><h3>Sanu Avocado</h3><p class="price">₹150</p></div>
+            <div class="product-card"><h1>🍯</h1><h3>Sanu Pure Honey</h3><p class="price">₹300</p></div>
+        </div>
+
+        <div class="poetry-box">
+            <div class="heart">❤️</div>
+            <h2>A Message from Shahul</h2>
+            <p class="poetry-text">
+                In the market of life, among thousands of faces,<br>
+                My heart found its home in your warm embraces.<br>
+                Like the morning dew on a fresh green leaf,<br>
+                My love for you is beyond all belief.
+            </p>
+            <h1 style="color: #ff4d4d; margin-top: 30px;">Shahul was loving you</h1>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            // Show the requested page
+            document.getElementById(pageId).classList.add('active');
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Change background color for the poetry page
+            if(pageId === 'poetry-page') {
+                document.body.style.backgroundColor = '#fff5f5';
+            } else {
+                document.body.style.backgroundColor = '#f1f3f6';
+            }
+        }
+    </script>
+</body>
+</html>
